@@ -31,7 +31,7 @@ cursor.execute("INSERT INTO users VALUES ('" + username + "', '" + email + "')")
 query2 = f"SELECT * FROM users WHERE name = '{username}'"
 cursor.execute(query2)
 
-# built across multiple steps - caught by variable tracing
+# built across multiple steps - known miss, see README Limitations
 base = "SELECT * FROM users WHERE name = '"
 full_query = base + username + "'"
 cursor.execute(full_query)
@@ -59,7 +59,7 @@ cursor.execute("SELECT * FROM " + "users")
 query2 = f"SELECT * FROM users WHERE name = '{username}'"
 cursor.execute(query2)
 
-# built across multiple steps - caught by variable tracing
+# built across multiple steps - known miss, see README Limitations
 base = "SELECT * FROM users WHERE name = '"
 full_query = base + username + "'"
 cursor.execute(full_query)

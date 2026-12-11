@@ -14,7 +14,7 @@ SEVERITY = {
 }
 
 MESSAGES = {
-    "secret_problem": "Don't put real passwords or keys directly in your code.",
+    "secret_problem": "Do not put real passwords or keys directly in your code.",
     "secret_fix": "Use os.environ.get('YOUR_VARIABLE_NAME') instead.",
 
     "eval_problem": "You are passing a variable into eval() or exec().",
