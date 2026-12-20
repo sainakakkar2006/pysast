@@ -4,7 +4,7 @@ A static analyzer for beginner Python code. It reads a file without running it, 
 
 <p>
   <a href="https://github.com/sainakakkar2006/pysast/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/sainakakkar2006/pysast/actions/workflows/tests.yml/badge.svg"></a>
-  <a href=".github/workflows/tests.yml"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square"></a>
+  <a href=".github/workflows/tests.yml"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green?style=flat-square"></a>
 </p>
 
@@ -44,7 +44,7 @@ Every pair is in [`examples/flagged_vs_safe.py`](examples/flagged_vs_safe.py). R
 
 ## Quick start
 
-Python 3.9+, no installs needed to run it.
+Python 3.10+, no installs needed to run it.
 
 ```bash
 python checker.py benchmark/testbad.py     # scan a file
@@ -155,7 +155,7 @@ docs/images/            # the diagrams in this README
 
 - Severity is fixed per check (see `SEVERITY` in `checker.py`), not computed per finding.
 - The benchmark test in `tests/` pins today's results, including the known misses, so any change that makes the checker better or worse shows up in CI.
-- CI runs the tests and the benchmark on Python 3.9, 3.12 and 3.13.
+- CI runs the tests and the benchmark on Python 3.10, 3.12 and 3.13.
 
 ## License
 
