@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">What one warning looks like</title>
+  <desc id="d">Three lines of Python where user input ends up in a SQL query, and the warning the checker prints for line 8.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; }
+    .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  </style>
+  <rect x="0" y="0" width="880" height="400" rx="12" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="879" height="399" rx="12" fill="none" stroke="#30363d"/>
+
+  <!-- file panel -->
+  <text x="28" y="34" class="sans" font-size="13" fill="#8b949e">examples/trace_query_variable.py</text>
+  <rect x="20" y="46" width="840" height="104" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text class="mono" fill="#6e7681"><tspan x="36" y="76">5</tspan><tspan x="36" y="104">7</tspan><tspan x="36" y="132">8</tspan></text>
+  <rect x="58" y="116" width="200" height="24" rx="4" fill="#da3633" fill-opacity="0.25"/>
+  <text class="mono" fill="#e6edf3">
+    <tspan x="64" y="76">username = <tspan fill="#d2a8ff">input</tspan>(<tspan fill="#a5d6ff">"username: "</tspan>)</tspan>
+    <tspan x="64" y="104">query = <tspan fill="#a5d6ff">"SELECT * FROM users WHERE name = '"</tspan> + username + <tspan fill="#a5d6ff">"'"</tspan></tspan>
+    <tspan x="64" y="132">cursor.execute(query)</tspan>
+  </text>
+  <text x="840" y="104" text-anchor="end" class="sans" font-size="12" fill="#d29922">query marked unsafe</text>
+  <text x="840" y="132" text-anchor="end" class="sans" font-size="12" fill="#f85149">reported</text>
+
+  <!-- output panel -->
+  <text x="28" y="186" class="sans" font-size="13" fill="#8b949e">$ python checker.py examples/trace_query_variable.py</text>
+  <rect x="20" y="198" width="840" height="178" rx="8" fill="#161b22" stroke="#30363d"/>
+  <rect x="20" y="198" width="5" height="178" fill="#f85149"/>
+  <text class="mono" fill="#e6edf3">
+    <tspan x="44" y="228" fill="#f85149" font-weight="700">Line 8 [HIGH]: Possible SQL injection</tspan>
+    <tspan x="44" y="258">  You are building a database query using a variable.</tspan>
+    <tspan x="44" y="284">  An attacker can type special characters to break out of the query</tspan>
+    <tspan x="44" y="310">  and read, delete, or modify your entire database.</tspan>
+    <tspan x="44" y="344" fill="#3fb950">  Use parameterized queries:</tspan>
+    <tspan x="44" y="366" fill="#3fb950">  cursor.execute('SELECT * FROM t WHERE x = ?', (value,))</tspan>
+  </text>
+</svg>
